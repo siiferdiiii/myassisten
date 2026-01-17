@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FinChat - Keuangan Pintar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <!-- Main Content Area -->
+        <div id="main-content" class="content-wrapper">
+
+            <!-- View: Chat (Default) -->
+            <div id="view-chat" class="page-view active">
+                <div class="chat-header sticky-header">
+                    <div class="logo">FinChat</div>
+                    <div class="status-indicator">Online</div>
+                </div>
+
+                <div class="chat-messages-area" id="chat-history">
+                    <div class="chat-date-divider">Hari Ini</div>
+                    <div class="message system-message">
+                        <div class="bubble">
+                            Halo! 👋<br>Mau catat apa hari ini?<br>
+                            <small>Contoh: "Makan siang 25k pake gopay"</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-wrapper">
+                    <div class="wallet-selector-bar" id="wallet-selector">
+                        <!-- Injected JS -->
+                    </div>
+                    <form id="chat-form">
+                        <input type="text" id="message-input" placeholder="Ketik transaksi..." autocomplete="off">
+                        <button type="submit" id="send-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- View: Dashboard -->
+            <div id="view-dashboard" class="page-view hidden">
+                <div class="dashboard-header sticky-header">
+                    <h2>Ringkasan</h2>
+                    <div class="filter-scroll" id="dashboard-filters">
+                        <button class="filter-pill active" data-filter="7d">7 Hari</button>
+                        <button class="filter-pill" data-filter="month">Bulan Ini</button>
+                        <button class="filter-pill" data-filter="all">Semua</button>
+                    </div>
+                </div>
+
+                <div class="scroll-content">
+                    <!-- Daily Insight Card (Smart Logic) -->
+                    <div class="card insight-card">
+                        <div class="insight-content">
+                            <div class="insight-text">
+                                <span class="insight-label">Safe to Spend (Harian)</span>
+                                <h2 id="daily-safe-spend">Rp 0</h2>
+                                <p class="insight-desc">Batas aman jajan hari ini agar budget cukup.</p>
+                            </div>
+                            <div class="insight-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc"
+                                    stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Balance Hero -->
+                    <div class="hero-balance-card">
+                        <span class="label">Total Aset</span>
+                        <h1 id="total-assets-display">Rp 0</h1>
+                        <div class="hero-stats">
+                            <div class="stat up">
+                                <span>↓ Masuk</span>
+                                <strong id="total-income">Rp 0</strong>
+                            </div>
+                            <div class="stat down">
+                                <span>↑ Keluar</span>
+                                <strong id="total-expense">Rp 0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wallets Scroll -->
+                    <div class="section-row">
+                        <h3>Dompet Saya</h3>
+                    </div>
+                    <div class="wallet-h-scroll" id="wallets-container">
+                        <!-- Injected JS -->
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="section-row">
+                        <h3>Analisis</h3>
+                    </div>
+                    <div class="card chart-card">
+                        <h4>Tren Pengeluaran</h4>
+                        <div id="trend-chart-container" class="chart-box"></div>
+                    </div>
+
+                    <!-- NEW: Detailed Analytics (V10) -->
+                    <div class="card stats-card" id="stats-section">
+                        <div class="stats-header">
+                            <div class="stats-toggle">
+                                <button class="toggle-btn active" data-type="expense">Pengeluaran</button>
+                                <button class="toggle-btn" data-type="income">Pemasukan</button>
+                            </div>
+                            <h3 id="stats-total">Rp 0</h3>
+                        </div>
+
+                        <div class="doughnut-wrapper">
+                            <div id="main-pie-chart" class="main-pie"></div>
+                            <!-- Center Label -->
+                            <div class="chart-center-text">
+                                <span id="center-label">Total</span>
+                            </div>
+                        </div>
+
+                        <div id="stats-list" class="stats-list stack-list">
+                            <!-- Injected JS -->
+                        </div>
+                    </div>
+
+                    <!-- Budgets -->
+                    <div class="section-row">
+                        <h3>Anggaran</h3>
+                    </div>
+                    <div class="budget-stack" id="budgets-list">
+                        <!-- Injected JS -->
+                    </div>
+
+                    <div class="spacer-bottom"></div>
+                </div>
+            </div>
+
+            <!-- View: History -->
+            <div id="view-history" class="page-view hidden">
+                <div class="history-header sticky-header">
+                    <h2>Riwayat</h2>
+                    <div class="search-wrap">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="history-search" placeholder="Cari...">
+                        <button id="toggle-filter-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 21v-7"></path>
+                                <path d="M4 10V3"></path>
+                                <path d="M12 21v-9"></path>
+                                <path d="M12 8V3"></path>
+                                <path d="M20 21v-5"></path>
+                                <path d="M20 12V3"></path>
+                                <path d="M1 14h6"></path>
+                                <path d="M9 8h6"></path>
+                                <path d="M17 16h6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="filter-panel" class="filter-panel hidden">
+                    <div class="filter-grid">
+                        <select id="filter-type">
+                            <option value="all">Semua Tipe</option>
+                            <option value="expense">Pengeluaran</option>
+                            <option value="income">Pemasukan</option>
+                        </select>
+                        <select id="filter-category">
+                            <option value="all">Semua Kategori</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="scroll-content">
+                    <ul id="full-history-list" class="modern-list">
+                        <!-- Injected JS -->
+                    </ul>
+                    <div class="spacer-bottom"></div>
+                </div>
+            </div>
+
+            <!-- View: Settings -->
+            <div id="view-settings" class="page-view hidden">
+                <div class="settings-header sticky-header">
+                    <h2>Pengaturan</h2>
+                </div>
+
+                <div class="scroll-content">
+                    <div class="card settings-group">
+                        <h3>Manajemen Dompet</h3>
+                        <div class="wallet-h-scroll" id="wallet-settings-list"></div>
+
+                        <div class="add-wallet-box">
+                            <h4>+ Tambah Dompet</h4>
+                            <form id="add-wallet-form">
+                                <input type="text" id="new-wallet-name" placeholder="Nama Token/Bank" required>
+                                <input type="number" id="new-wallet-balance" placeholder="Saldo Awal" required>
+                                <button type="submit">Simpan</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card settings-group">
+                        <h3>Target Keuangan</h3>
+                        <div class="input-group" style="margin-top:10px;">
+                            <label>Target Pendapatan Bulanan</label>
+                            <input type="number" id="monthly-income-target" placeholder="Contoh: 5000000">
+                        </div>
+                    </div>
+
+                    <div class="card settings-group">
+                        <h3>Target Anggaran</h3>
+                        <div class="budget-settings-stack" id="budget-settings-list"></div>
+                    </div>
+                    <div class="spacer-bottom"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" id="nav-chat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Chat</span>
+            </button>
+            <button class="nav-item" id="nav-dashboard">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Dash</span>
+            </button>
+            <button class="nav-item" id="nav-history">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Riwayat</span>
+            </button>
+            <button class="nav-item" id="nav-settings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+                <span>Set</span>
+            </button>
+        </nav>
+
+        <!-- Modals -->
+        <div id="edit-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <h3>Edit Transaksi</h3>
+                <form id="edit-form">
+                    <input type="hidden" id="edit-id">
+                    <div class="input-group">
+                        <label>Catatan</label>
+                        <input type="text" id="edit-note" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Nominal</label>
+                        <input type="number" id="edit-amount" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" id="cancel-edit">Batal</button>
+                        <button type="submit" class="btn-save" id="save-edit">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Wallet Edit Modal -->
+        <div id="wallet-edit-modal" class="modal-overlay hidden">
+            <!-- ... existing content ... -->
+            <div class="modal-card">
+                <h3>Atur Dompet</h3>
+                <form id="wallet-edit-form">
+                    <input type="hidden" id="we-id">
+                    <div class="input-group">
+                        <label>Nama Dompet</label>
+                        <input type="text" id="we-name" placeholder="Contoh: Bank Jago" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Saldo Saat Ini</label>
+                        <input type="text" id="we-balance" placeholder="0" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" id="we-cancel">Batal</button>
+                        <button type="submit" class="btn-save" id="we-save">Update</button>
+                    </div>
+                    <button type="button" class="btn-danger-full" id="we-delete">Hapus Dompet Ini</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Info Modal -->
+        <div id="info-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <h3 style="color:#a5b4fc; margin-bottom:10px;">Apa itu Safe to Spend?</h3>
+                <p style="font-size:0.9rem; line-height:1.5; color:#cbd5e1; margin-bottom:15px;">
+                    Ini adalah jumlah uang maksimal yang boleh kamu habiskan <strong>HARI INI</strong>.
+                </p>
+                <div
+                    style="background:rgba(255,255,255,0.05); padding:10px; border-radius:8px; font-size:0.85rem; color:#94a3b8; font-family:monospace; margin-bottom:15px;">
+                    (Sisa Budget Bulanan) ÷ (Sisa Hari)
+                </div>
+                <p style="font-size:0.85rem; color:#94a3b8;">
+                    Jika kamu belanja di bawah angka ini, uangmu dipastikan aman cukup sampai akhir bulan!
+                </p>
+                <button type="button" class="btn-save" id="close-info-modal"
+                    style="width:100%; margin-top:15px;">Mengerti</button>
+            </div>
+        </div>
+
+
+    </div>
+    <script src="data.js"></script>
+    <script src="parser.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
